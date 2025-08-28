@@ -11,3 +11,6 @@ Esse foi um projeto desenvolvido para o programa de capacitação da Caixa em pa
 ## Versão
 Angular na versão 19.2.15
 NPM na versão 10.9.2
+
+## Execução
+Para rodar, digitar `npm install` no terminal, e em seguida, `npm start`.
