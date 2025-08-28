@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="links">
+    <img src="logo.jpg" alt="Logo" class="logo" routerLink="/" />
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Produtos</a>
+    @if (isLoggedIn && isAdmin) {
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+    }
+  </div>
+
+  <div class="right-container">
+    @if (isLoggedIn) {
+      <div class="user-container">
+        <img class="user-icon" src="user.png" alt="Usuário" (click)="toggleUserModal()" />
+        @if (showUserModal) {
+          <div class="user-modal">
+            <p><strong>Nome:</strong> {{ userName }}</p>
+            <p><strong>Email:</strong> {{ userEmail }}</p>
+            <p><strong>Administrador:</strong> {{ isAdmin ? 'Sim' : 'Não' }}</p>
+            <button (click)="logout()">Sair</button>
+          </div>
+        }
+      </div>
+    } @else {
+      <a routerLink="/login" class="login-btn">Login</a>
+    }
+    <div class="cart-container">
+      <img class="cart-icon" src="cart.png" alt="Carrinho" routerLink="/cart" />
+      <span class="cart-badge">{{ cartItemCount }}</span>
+    </div>
+  </div>
+</nav>

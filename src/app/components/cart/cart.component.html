@@ -1,0 +1,26 @@
+<div class="cart-container">
+  @if (cartProducts.length > 0) {
+  @for (product of cartProducts; track $index) {
+  <div class="cart-item">
+    <img [src]="product.image" [alt]="product.title" class="cart-item-image">
+    <div class="cart-item-info">
+      <h3>{{ product.title }}</h3>
+      <p>R$ {{ product.price | number:'1.2-2' }}</p>
+
+      <div class="quantity-controls">
+        <button (click)="decreaseQuantity(product.id)">-</button>
+        <input type="number" [value]="product.quantity" readonly>
+        <button (click)="increaseQuantity(product.id)">+</button>
+      </div>
+    </div>
+  </div>
+  }
+  <div class="cart-total">
+    <p>Total: R$ {{ getTotal() | number:'1.2-2' }}</p>
+    <button (click)="clearCart()">Limpar Carrinho</button>
+    <button (click)="checkout()">Finalizar Compra</button>
+  </div>
+  } @else {
+  <p class="empty-cart">Seu carrinho está vazio.</p>
+  }
+</div>

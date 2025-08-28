@@ -1,0 +1,33 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="username">Usuário</label>
+      <input id="username" type="text" formControlName="username" />
+    </div>
+
+    <div>
+      <label for="password">Senha</label>
+      <input id="password" type="password" formControlName="password" />
+    </div>
+
+    @if (errorMessage) {
+    <div class="error">{{ errorMessage }}</div>
+    }
+
+    <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+  </form>
+
+  <div class="test-users">
+    <h3>Usuários de Teste</h3>
+    <div class="user-card admin">
+      <p><strong>Usuário Admin:</strong> johnd</p>
+      <p><strong>Senha:</strong> m38rmF$</p>
+    </div>
+    <div class="user-card user">
+      <p><strong>Usuário Comum:</strong> kevinryan</p>
+      <p><strong>Senha:</strong> kev02937&#64;</p>
+    </div>
+  </div>
+</div>

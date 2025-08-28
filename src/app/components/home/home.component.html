@@ -1,0 +1,27 @@
+<h1>Vitrine X</h1>
+
+<div class="filters">
+    <label>Categoria:</label>
+    <select (change)="onCategoryChangeEvent($event)">
+        <option value="">Todas</option>
+        @for (cat of categories; track $index) {
+        <option value="{{cat}}">{{cat}}</option>
+        }
+    </select>
+
+    <label>Preço mínimo:</label>
+    <input type="number" (input)="onMinPriceChangeEvent($event)" />
+
+    <label>Preço máximo:</label>
+    <input type="number" (input)="onMaxPriceChangeEvent($event)" />
+</div>
+
+<div class="products-grid">
+    @if (filteredProducts.length > 0) {
+    @for (item of filteredProducts; track $index) {
+    <app-product-card [product]="item"></app-product-card>
+    }
+    } @else {
+    <p>Nenhum produto encontrado.</p>
+    }
+</div>

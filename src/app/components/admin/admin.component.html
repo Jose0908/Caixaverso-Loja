@@ -1,0 +1,100 @@
+<div class="admin-container">
+  <h1>Administração de Produtos</h1>
+
+  <button class="btn-add" (click)="openForm()">Adicionar Produto</button>
+
+  @if (showForm) {
+    <div class="product-form">
+      <h2>{{ editingProduct ? 'Editar Produto' : 'Novo Produto' }}</h2>
+      <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+        <label>
+          Nome:
+          <input formControlName="title" />
+          @if (productForm.get('title')?.touched && productForm.get('title')?.invalid) {
+            <span class="error">
+              O nome é obrigatório.
+            </span>
+          }
+        </label>
+
+        <label>
+          Categoria:
+          <input formControlName="category" />
+          @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+            <span class="error">
+              A categoria é obrigatória.
+            </span>
+          }
+        </label>
+
+        <label>
+          Preço:
+          <input type="number" formControlName="price" />
+          @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+            <span class="error">
+              @if (productForm.get('price')?.errors?.['required']) {
+                O preço é obrigatório.
+              }
+              @if (productForm.get('price')?.errors?.['min']) {
+                O preço deve ser maior que 0.
+              }
+            </span>
+          }
+        </label>
+
+        <label>
+          URL da Imagem:
+          <input formControlName="image" />
+          @if (productForm.get('image')?.touched && productForm.get('image')?.invalid) {
+            <span class="error">
+              A URL da imagem é obrigatória.
+            </span>
+          }
+        </label>
+
+        <label>
+          Descrição:
+          <textarea formControlName="description"></textarea>
+          @if (productForm.get('description')?.touched && productForm.get('description')?.invalid) {
+            <span class="error">
+              A descrição é obrigatória.
+            </span>
+          }
+        </label>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn-save">Salvar</button>
+          <button type="button" class="btn-cancel" (click)="cancel()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Imagem</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Preço</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.id) {
+        <tr>
+          <td><img [src]="product.image" alt="{{product.title}}" /></td>
+          <td>{{ product.title }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price | currency:'BRL' }}</td>
+          <td>
+            <div class="btn-container">
+              <button class="btn-edit" (click)="editProduct(product)">Editar</button>
+              <button class="btn-delete" (click)="deleteProduct(product.id)">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

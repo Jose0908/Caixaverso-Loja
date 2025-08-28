@@ -1,0 +1,6 @@
+<div class="container" (click)="goToProduct()">
+  <img [src]="product.image" [alt]="product.title">
+  <h2>{{ product.category }}</h2>
+  <h3>{{ product.title }}</h3>
+  <h4>{{ product.price | currency:'BRL' }}</h4>
+</div>
